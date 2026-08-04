@@ -1,72 +1,75 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* ============================================================
      THEME TOGGLE (persisted in localStorage)
      ============================================================ */
   const root = document.documentElement;
-  const themeToggle = document.getElementById('theme-toggle');
-  const THEME_KEY = 'smh-portfolio-theme';
+  const themeToggle = document.getElementById('themeToggle');
+  const THEME_KEY = 'smh-theme';
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-    themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    }
   }
 
-  const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme) {
-    applyTheme(savedTheme);
-  } else {
-    applyTheme('dark'); // dark is the defined default
-  }
+  applyTheme(root.getAttribute('data-theme') || 'dark');
 
-  themeToggle.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    localStorage.setItem(THEME_KEY, next);
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage unavailable */ }
+    });
+  }
 
   /* ============================================================
      MOBILE NAV TOGGLE
      ============================================================ */
-  const navToggle = document.getElementById('nav-toggle');
-  const navMenu = document.getElementById('nav-menu');
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('primaryNav');
   const navLinks = document.querySelectorAll('[data-nav-link]');
 
   function closeMenu() {
-    navMenu.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Open menu');
-    document.body.style.overflow = '';
+    document.body.classList.remove('nav-open');
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
   }
 
   function openMenu() {
-    navMenu.classList.add('is-open');
-    navToggle.setAttribute('aria-expanded', 'true');
-    navToggle.setAttribute('aria-label', 'Close menu');
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('nav-open');
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', 'true');
+      navToggle.setAttribute('aria-label', 'Close menu');
+    }
   }
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = navMenu.classList.contains('is-open');
-    isOpen ? closeMenu() : openMenu();
-  });
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      document.body.classList.contains('nav-open') ? closeMenu() : openMenu();
+    });
+  }
 
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navMenu.classList.contains('is-open')) closeMenu();
+    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) closeMenu();
   });
 
   /* ============================================================
      HEADER SCROLL STATE + ACTIVE NAV LINK
      ============================================================ */
-  const header = document.getElementById('site-header');
+  const header = document.getElementById('siteHeader');
   const sections = document.querySelectorAll('main section[id]');
 
   function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -77,8 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute('id');
           navLinks.forEach(link => {
-            const match = link.getAttribute('href') === `#${id}`;
-            link.classList.toggle('is-active', match);
+            link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
           });
         }
       });
@@ -100,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
     revealEls.forEach(el => revealObserver.observe(el));
   } else {
@@ -110,13 +112,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ============================================================
      TERMINAL TYPEWRITER EFFECT
      ============================================================ */
-  const terminalBody = document.getElementById('terminal-body');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const terminalBody = document.getElementById('terminalBody');
 
   const terminalLines = [
     { text: '>>> mustafa = Instructor()', type: 'code' },
     { text: '>>> mustafa.teach(python=True)', type: 'code' },
-    { text: '"Turning confusion into \'aha!\' moments"', type: 'output' },
+    { text: '"Turning confusion into aha moments"', type: 'output' },
     { text: '>>> mustafa.render(scene="blender")', type: 'code' },
     { text: 'Rendering the next idea...', type: 'output' },
     { text: '>>> mustafa.status', type: 'code' },
@@ -137,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function typeTerminal() {
     terminalBody.innerHTML = '';
     const cursor = document.createElement('span');
-    cursor.className = 'terminal__cursor';
+    cursor.className = 'terminal-cursor';
     terminalBody.appendChild(cursor);
 
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
@@ -157,11 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     await sleep(2600);
-
-    // clear and loop
-    if (!document.hidden) {
-      typeTerminal();
-    }
+    if (!document.hidden) typeTerminal();
   }
 
   if (terminalBody) {
@@ -175,8 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ============================================================
      COPY EMAIL TO CLIPBOARD
      ============================================================ */
-  const copyBtn = document.getElementById('copy-btn');
-  const copyLabel = document.getElementById('copy-btn-label');
+  const copyBtn = document.getElementById('copyBtn');
+  const copyLabel = document.getElementById('copyBtnLabel');
   const emailAddress = 'mustafa.academics@gmail.com';
   let copyResetTimer = null;
 
@@ -196,29 +193,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       copyBtn.classList.add('is-copied');
-      copyLabel.textContent = 'Copied!';
+      if (copyLabel) copyLabel.textContent = 'Copied!';
 
       clearTimeout(copyResetTimer);
       copyResetTimer = setTimeout(() => {
         copyBtn.classList.remove('is-copied');
-        copyLabel.textContent = 'Copy';
+        if (copyLabel) copyLabel.textContent = 'Copy';
       }, 2200);
     } catch (err) {
-      copyLabel.textContent = 'Press Ctrl+C';
+      if (copyLabel) copyLabel.textContent = 'Press Ctrl+C';
     }
   }
 
   if (copyBtn) copyBtn.addEventListener('click', copyEmail);
 
   /* ============================================================
-     BACK TO TOP
+     ONE OPEN EXPERIENCE ROW AT A TIME (progressive disclosure)
      ============================================================ */
-  const backToTop = document.getElementById('back-to-top');
-  if (backToTop) {
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  const indexRows = document.querySelectorAll('.index-row');
+  indexRows.forEach(row => {
+    row.addEventListener('toggle', () => {
+      if (row.open) {
+        indexRows.forEach(other => { if (other !== row) other.open = false; });
+      }
     });
-  }
+  });
 
   /* ============================================================
      FOOTER YEAR
