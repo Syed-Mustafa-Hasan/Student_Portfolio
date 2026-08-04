@@ -1,50 +1,61 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Syed Mustafa Hasan — Python Instructor & 3D Modeler</title>
-<meta name="description" content="Portfolio of Syed Mustafa Hasan — Python Instructor, Blender 3D Modeler, and Robotics & STEM Enthusiast.">
-<meta name="theme-color" content="#0B0F19">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2306B6D4'/%3E%3Ctext x='50' y='68' font-size='55' font-family='monospace' font-weight='700' fill='%230B0F19' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<title>Syed Mustafa Hasan — Python Instructor &amp; 3D Modeler</title>
+<meta name="description" content="Portfolio of Syed Mustafa Hasan — Python Instructor, Blender 3D Modeler, and Robotics &amp; STEM Enthusiast.">
+<meta name="theme-color" content="#090A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23090A0F'/%3E%3Ctext x='50' y='67' font-size='52' font-family='Georgia,serif' font-weight='700' font-style='italic' fill='%23F59E0B' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('smh-theme');
+      var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header" id="site-header">
-  <div class="container nav">
-    <a href="#top" class="nav__brand" aria-label="Syed Mustafa Hasan — home">
-      <span class="nav__brand-bracket">&lt;</span>SMH<span class="nav__brand-bracket">/&gt;</span>
+<header class="site-header" id="siteHeader">
+  <div class="nav-shell">
+    <a href="#top" class="brand" aria-label="Syed Mustafa Hasan — home">
+      <span class="brand-mark">&lt;SMH/&gt;</span>
     </a>
 
-    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="#top" data-nav-link>Home</a></li>
-        <li><a class="nav__link" href="#skills" data-nav-link>Skills</a></li>
-        <li><a class="nav__link" href="#academics" data-nav-link>Academics</a></li>
-        <li><a class="nav__link" href="#experience" data-nav-link>Experience</a></li>
-        <li><a class="nav__link" href="#hobbies" data-nav-link>Hobbies</a></li>
-        <li><a class="nav__link" href="#contact" data-nav-link>Contact</a></li>
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#skills" data-nav-link>Skills</a></li>
+        <li><a class="nav-link" href="#academics" data-nav-link>Academics</a></li>
+        <li><a class="nav-link" href="#experience" data-nav-link>Experience</a></li>
+        <li><a class="nav-link" href="#showcase" data-nav-link>Showcase</a></li>
+        <li><a class="nav-link" href="#hobbies" data-nav-link>Hobbies</a></li>
+        <li><a class="nav-link" href="#contact" data-nav-link>Contact</a></li>
       </ul>
     </nav>
 
-    <div class="nav__actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
-        <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
         </svg>
-        <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
 
-      <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -55,248 +66,359 @@
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- ============ HERO ============ -->
   <section class="hero" id="top">
-    <div class="hero__glow hero__glow--cyan" aria-hidden="true"></div>
-    <div class="hero__glow hero__glow--violet" aria-hidden="true"></div>
+    <div class="hero-shell">
 
-    <div class="container hero__inner">
-      <div class="hero__content reveal">
-        <p class="eyebrow">Karachi, Pakistan · STEM Track</p>
-        <h1 class="hero__title">Syed Mustafa Hasan</h1>
-        <p class="hero__tagline">Python Instructor <span class="dot" aria-hidden="true">·</span> Blender 3D Modeler <span class="dot" aria-hidden="true">·</span> Robotics &amp; STEM Enthusiast</p>
-        <p class="hero__lead">I teach programming fundamentals, build scenes in Blender, and think in systems — currently sharpening my edge in robotics and precise, deliberate AI-assisted workflows.</p>
+      <div class="hero-content reveal">
+        <p class="eyebrow">Karachi, Pakistan — Science Stream</p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Syed Mustafa</span>
+          <span class="hero-title-line hero-title-accent">Hasan</span>
+        </h1>
+        <p class="hero-tagline">Python Instructor <span class="tagline-dot">·</span> Blender 3D Modeler <span class="tagline-dot">·</span> Robotics &amp; STEM Enthusiast</p>
+        <p class="hero-lead">I teach programming from first principles, model and render scenes in Blender, and like taking things apart to see how the logic works underneath — code, geometry, or a robot that needs to move correctly.</p>
 
-        <div class="hero__actions">
-          <a href="#experience" class="btn btn--primary">
-            View My Experience
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
-          </a>
-          <a href="#contact" class="btn btn--ghost">Contact Me</a>
+        <div class="hero-actions">
+          <a href="#experience" class="btn btn-primary">View My Experience</a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
         </div>
       </div>
 
-      <div class="hero__visual reveal" style="--reveal-delay: 120ms">
+      <div class="hero-visual reveal" style="--reveal-delay:120ms">
+        <span class="focus-tag">Live Focus</span>
         <div class="terminal">
-          <div class="terminal__header">
-            <span class="terminal__dot terminal__dot--red"></span>
-            <span class="terminal__dot terminal__dot--yellow"></span>
-            <span class="terminal__dot terminal__dot--green"></span>
-            <span class="terminal__title">mustafa.py</span>
+          <div class="terminal-header">
+            <span class="terminal-dot terminal-dot--a"></span>
+            <span class="terminal-dot terminal-dot--b"></span>
+            <span class="terminal-dot terminal-dot--c"></span>
+            <span class="terminal-title">mustafa.py</span>
           </div>
-          <pre class="terminal__body" id="terminal-body" aria-hidden="true"></pre>
+          <pre class="terminal-body" id="terminalBody" aria-hidden="true"></pre>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- SKILLS -->
+  <!-- ============ SKILLS & HIGHLIGHTS (BENTO) ============ -->
   <section class="section" id="skills">
     <div class="container">
-      <div class="section__head reveal">
-        <p class="eyebrow">Core Skills</p>
-        <h2 class="section__title">What I bring to the table</h2>
+      <div class="section-head reveal">
+        <p class="eyebrow">01 — Skills &amp; Highlights</p>
+        <h2>What I bring to the table</h2>
       </div>
 
-      <div class="skills-grid">
+      <div class="bento">
 
-        <article class="skill-card reveal">
-          <div class="skill-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17L3 12L8 7"></path><path d="M16 7L21 12L16 17"></path></svg>
+        <article class="bento-card bento-card--wide reveal">
+          <div class="bento-card-body">
+            <h3>Python &amp; Logic Building</h3>
+            <p>Writing clean, working Python — and breaking problems into steps a beginner can actually follow.</p>
+            <ul class="tag-row">
+              <li>Python</li>
+              <li>Logic Building</li>
+              <li>Mathematics</li>
+            </ul>
           </div>
-          <h3 class="skill-card__title">Python Programming</h3>
-          <p class="skill-card__desc">Writing clean, logical Python — from classroom examples to personal projects.</p>
+          <pre class="code-snippet" aria-hidden="true"><code><span class="tk-kw">def</span> <span class="tk-fn">teach</span>(concept):
+    <span class="tk-kw">while</span> <span class="tk-kw">not</span> clear:
+        explain(concept, way=<span class="tk-str">"new"</span>)
+    <span class="tk-kw">return</span> <span class="tk-str">"got it"</span></code></pre>
         </article>
 
-        <article class="skill-card reveal" style="--reveal-delay: 60ms">
-          <div class="skill-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7z"></path><path d="M3 7l9 5 9-5"></path><path d="M12 12v10"></path></svg>
+        <article class="bento-card bento-card--tall reveal" style="--reveal-delay:60ms">
+          <div class="bento-card-body">
+            <h3>3D &amp; Robotics</h3>
+            <p>Six months building scenes in Blender, and lately getting hands-on with robotics fundamentals.</p>
           </div>
-          <h3 class="skill-card__title">Blender 3D Modeling</h3>
-          <p class="skill-card__desc">Six months deep in mesh, materials, and lighting — modeling scenes from scratch.</p>
+          <svg class="facet-art" viewBox="0 0 200 170" aria-hidden="true">
+            <polygon class="f f1" points="100,10 60,55 140,55" />
+            <polygon class="f f2" points="60,55 40,100 100,90" />
+            <polygon class="f f3" points="140,55 100,90 160,100" />
+            <polygon class="f f4" points="40,100 65,150 100,90" />
+            <polygon class="f f5" points="160,100 100,90 135,150" />
+            <polygon class="f f6" points="65,150 100,158 100,90" />
+            <polygon class="f f7" points="135,150 100,90 100,158" />
+            <g class="circuit">
+              <path d="M22 148 L48 132 L48 108" />
+              <path d="M178 148 L152 132 L152 108" />
+              <circle cx="22" cy="148" r="3.5" />
+              <circle cx="48" cy="108" r="3.5" />
+              <circle cx="178" cy="148" r="3.5" />
+              <circle cx="152" cy="108" r="3.5" />
+            </g>
+          </svg>
         </article>
 
-        <article class="skill-card reveal" style="--reveal-delay: 120ms">
-          <div class="skill-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z"></path><path d="M19 15l.7 1.8L21 18l-1.3.7-.7 1.8-.7-1.8L17 18l1.3-.7z"></path></svg>
+        <article class="bento-card bento-card--stat reveal" style="--reveal-delay:120ms">
+          <p class="eyebrow eyebrow--tight">AKUEB Science</p>
+          <div class="stat-row">
+            <div>
+              <p class="stat-number">91.8<span>%</span></p>
+              <p class="stat-caption">SSC-I · 2024</p>
+            </div>
+            <div>
+              <p class="stat-number">91.2<span>%</span></p>
+              <p class="stat-caption">SSC-II · 2025</p>
+            </div>
           </div>
-          <h3 class="skill-card__title">Detailed AI Prompting</h3>
-          <p class="skill-card__desc">Crafting precise prompts to get AI tools to do exactly what's needed — not just something close.</p>
         </article>
 
-        <article class="skill-card reveal">
-          <div class="skill-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"></circle><circle cx="17" cy="8" r="2"></circle><circle cx="19" cy="18" r="2"></circle><path d="M5 8v3a2 2 0 0 0 2 2h5"></path><path d="M13 13h3a2 2 0 0 0 2-2v-1"></path></svg>
+        <article class="bento-card bento-card--small reveal" style="--reveal-delay:180ms">
+          <div class="mini-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z"></path></svg>
+            <span>Detailed AI Prompting</span>
           </div>
-          <h3 class="skill-card__title">Computer Logic Building</h3>
-          <p class="skill-card__desc">Breaking problems into steps a machine — and a beginner — can actually follow.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--reveal-delay: 60ms">
-          <div class="skill-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"></path></svg>
+          <div class="mini-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M6 2c0 5 4 6.5 6 8 2-1.5 6-3 6-8M6 22c0-5 4-6.5 6-8 2 1.5 6 3 6 8"></path></svg>
+            <span>Patience</span>
           </div>
-          <h3 class="skill-card__title">Mathematics</h3>
-          <p class="skill-card__desc">The quiet foundation under the code — functions, patterns, and problem-solving.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--reveal-delay: 120ms">
-          <div class="skill-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12"></path><path d="M6 2c0 5 4 6.5 6 8 2-1.5 6-3 6-8"></path><path d="M6 22c0-5 4-6.5 6-8 2 1.5 6 3 6 8"></path></svg>
-          </div>
-          <h3 class="skill-card__title">Patience</h3>
-          <p class="skill-card__desc">Explaining the same concept five different ways until it finally clicks.</p>
+          <p>Precise prompts. Endless patience for explaining the same idea a fifth way.</p>
         </article>
 
       </div>
     </div>
   </section>
 
-  <!-- ACADEMICS -->
-  <section class="section section--alt" id="academics">
-    <div class="container">
-      <div class="section__head reveal">
-        <p class="eyebrow">Academics &amp; Honors</p>
-        <h2 class="section__title">Track record</h2>
+  <!-- ============ ACADEMICS ============ -->
+  <section class="section" id="academics">
+    <div class="container container--narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 — Academics &amp; Honors</p>
+        <h2>Track record</h2>
       </div>
 
-      <div class="academics__layout">
-        <div class="academics__card reveal">
-          <p class="academics__institute">JS Academy</p>
-          <p class="academics__board">AKUEB — Science Field</p>
-          <p class="academics__note">Consistent high performance across both years of secondary school, in the Science group under the Aga Khan University Examination Board.</p>
+      <div class="academics-block reveal">
+        <div class="academics-intro">
+          <p class="academics-institute">JS Academy</p>
+          <p class="academics-board">AKUEB — Science Field</p>
         </div>
 
-        <ol class="timeline reveal" style="--reveal-delay: 100ms">
-          <li class="timeline__item">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <span class="timeline__badge">2024</span>
-              <h3 class="timeline__title">SSC&#8209;I</h3>
-              <p class="timeline__meta">JS Academy · AKUEB Science</p>
-              <p class="timeline__score">91.8%</p>
-            </div>
-          </li>
-          <li class="timeline__item">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <span class="timeline__badge">2025</span>
-              <h3 class="timeline__title">SSC&#8209;II</h3>
-              <p class="timeline__meta">JS Academy · AKUEB Science</p>
-              <p class="timeline__score">91.2%</p>
-            </div>
-          </li>
-        </ol>
+        <div class="leader-list">
+          <div class="leader-row">
+            <span class="leader-label">SSC-I <span class="leader-year">(2024)</span></span>
+            <span class="leader-dots" aria-hidden="true"></span>
+            <span class="leader-value">91.8%</span>
+          </div>
+          <div class="leader-row">
+            <span class="leader-label">SSC-II <span class="leader-year">(2025)</span></span>
+            <span class="leader-dots" aria-hidden="true"></span>
+            <span class="leader-value">91.2%</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
+  <!-- ============ EXPERIENCE & LEADERSHIP ============ -->
   <section class="section" id="experience">
-    <div class="container">
-      <div class="section__head reveal">
-        <p class="eyebrow">Experience &amp; Leadership</p>
-        <h2 class="section__title">Where I've shown up</h2>
+    <div class="container container--narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 — Experience &amp; Leadership</p>
+        <h2>Where I've shown up</h2>
       </div>
 
-      <ol class="timeline timeline--experience">
+      <div class="index-list reveal">
 
-        <li class="timeline__item reveal">
-          <div class="timeline__marker" aria-hidden="true"></div>
-          <div class="timeline__content">
-            <span class="timeline__badge">Current</span>
-            <h3 class="timeline__title">Python Instructor</h3>
-            <p class="timeline__meta">Vutors Institute</p>
-            <p class="timeline__desc">Taught programming fundamentals to students with and without prior coding experience, adapting explanations to each learner's starting point.</p>
-          </div>
-        </li>
+        <details class="index-row" open>
+          <summary>
+            <span class="row-left">
+              <span class="row-index">01</span>
+              <span>
+                <span class="row-title">Python Instructor</span>
+                <span class="row-org">Vutors Institute</span>
+              </span>
+            </span>
+            <span class="row-right">
+              <span class="row-tag">Current</span>
+              <span class="row-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <p class="row-desc">Taught programming fundamentals to students with and without prior coding experience, adapting explanations to each learner's starting point.</p>
+        </details>
 
-        <li class="timeline__item reveal" style="--reveal-delay: 60ms">
-          <div class="timeline__marker" aria-hidden="true"></div>
-          <div class="timeline__content">
-            <span class="timeline__badge">6 Months</span>
-            <h3 class="timeline__title">3D Modeling / Blender</h3>
-            <p class="timeline__meta">Independent practice</p>
-            <p class="timeline__desc">Intermediate project experience — modeling, materials, lighting, and scene composition.</p>
-          </div>
-        </li>
+        <details class="index-row">
+          <summary>
+            <span class="row-left">
+              <span class="row-index">02</span>
+              <span>
+                <span class="row-title">3D Modeling — Blender</span>
+                <span class="row-org">Independent practice</span>
+              </span>
+            </span>
+            <span class="row-right">
+              <span class="row-tag">6 months</span>
+              <span class="row-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <p class="row-desc">Intermediate, hands-on project experience — modeling, materials, lighting, and scene composition.</p>
+        </details>
 
-        <li class="timeline__item reveal" style="--reveal-delay: 120ms">
-          <div class="timeline__marker" aria-hidden="true"></div>
-          <div class="timeline__content">
-            <span class="timeline__badge">2026 – 2027</span>
-            <h3 class="timeline__title">Class Representative</h3>
-            <p class="timeline__meta">Aga Khan Higher Secondary School, Karimabad</p>
-            <p class="timeline__desc">Serving a second consecutive year as the voice between classmates and faculty.</p>
-          </div>
-        </li>
+        <details class="index-row">
+          <summary>
+            <span class="row-left">
+              <span class="row-index">03</span>
+              <span>
+                <span class="row-title">Class Representative</span>
+                <span class="row-org">Aga Khan Higher Secondary School, Karimabad</span>
+              </span>
+            </span>
+            <span class="row-right">
+              <span class="row-tag">2026 – 2027</span>
+              <span class="row-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <p class="row-desc">Serving a second consecutive year as Class Representative — the link between classmates and faculty.</p>
+        </details>
 
-        <li class="timeline__item reveal">
-          <div class="timeline__marker" aria-hidden="true"></div>
-          <div class="timeline__content">
-            <span class="timeline__badge">2026 – 2027</span>
-            <h3 class="timeline__title">Active Member, STEM Society</h3>
-            <p class="timeline__meta">Aga Khan Higher Secondary School, Karimabad</p>
-            <p class="timeline__desc">Contributing to a student community built around science, technology, and hands-on projects.</p>
-          </div>
-        </li>
+        <details class="index-row">
+          <summary>
+            <span class="row-left">
+              <span class="row-index">04</span>
+              <span>
+                <span class="row-title">Active Member, STEM Society</span>
+                <span class="row-org">Aga Khan Higher Secondary School, Karimabad</span>
+              </span>
+            </span>
+            <span class="row-right">
+              <span class="row-tag">2026 – 2027</span>
+              <span class="row-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <p class="row-desc">Contributing to a student community built around science, technology, and hands-on projects.</p>
+        </details>
 
-        <li class="timeline__item reveal" style="--reveal-delay: 60ms">
-          <div class="timeline__marker" aria-hidden="true"></div>
-          <div class="timeline__content">
-            <span class="timeline__badge">Sep 3–4, 2025</span>
-            <h3 class="timeline__title">Participant, Annual Researchathon</h3>
-            <p class="timeline__meta">Karachi</p>
-            <p class="timeline__desc">Two days of intensive, research-driven problem solving alongside fellow students.</p>
-          </div>
-        </li>
+        <details class="index-row">
+          <summary>
+            <span class="row-left">
+              <span class="row-index">05</span>
+              <span>
+                <span class="row-title">Participant, Annual Researchathon</span>
+                <span class="row-org">Karachi</span>
+              </span>
+            </span>
+            <span class="row-right">
+              <span class="row-tag">Sep 3–4, 2025</span>
+              <span class="row-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <p class="row-desc">Two days of intensive, research-driven problem solving alongside fellow students.</p>
+        </details>
 
-      </ol>
+      </div>
     </div>
   </section>
 
-  <!-- HOBBIES -->
-  <section class="section section--alt" id="hobbies">
+  <!-- ============ VISUAL SHOWCASE ============ -->
+  <section class="section" id="showcase">
     <div class="container">
-      <div class="section__head reveal">
-        <p class="eyebrow">Beyond the Screen</p>
-        <h2 class="section__title">Hobbies &amp; interests</h2>
+      <div class="section-head reveal">
+        <p class="eyebrow">04 — Creative Output</p>
+        <h2>A few pieces in progress</h2>
+        <p class="section-intro">Blender renders and sketchbook studies — this gallery grows as new work gets finished.</p>
+      </div>
+
+      <div class="gallery reveal">
+
+        <figure class="gallery-item gallery-item--tall">
+          <div class="gallery-art gallery-art--render gallery-art--a">
+            <svg viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="100,20 170,70 150,160 50,160 30,70" class="g-shape g-shape--1" />
+              <polygon points="100,20 170,70 100,110" class="g-shape g-shape--2" />
+              <polygon points="100,20 30,70 100,110" class="g-shape g-shape--3" />
+            </svg>
+          </div>
+          <figcaption>
+            <span class="gallery-title">Untitled Study</span>
+            <span class="gallery-medium">Blender · WIP</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <div class="gallery-art gallery-art--sketch">
+            <svg viewBox="0 0 200 160" aria-hidden="true">
+              <path d="M20 130 C 50 40, 90 40, 100 90 S 160 150, 180 60" class="g-line" />
+            </svg>
+          </div>
+          <figcaption>
+            <span class="gallery-title">Line Study 01</span>
+            <span class="gallery-medium">Sketchbook · Ink</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <div class="gallery-art gallery-art--render gallery-art--b">
+            <svg viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="20,140 90,20 160,60 180,140" class="g-shape g-shape--1" />
+              <polygon points="20,140 90,20 90,100" class="g-shape g-shape--2" />
+              <polygon points="90,20 160,60 90,100" class="g-shape g-shape--3" />
+            </svg>
+          </div>
+          <figcaption>
+            <span class="gallery-title">Form Study 02</span>
+            <span class="gallery-medium">Blender · Render</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item gallery-item--tall">
+          <div class="gallery-art gallery-art--sketch">
+            <svg viewBox="0 0 200 240" aria-hidden="true">
+              <path d="M30 40 C 90 20, 100 90, 60 110 S 40 190, 120 200 190 150 170 90" class="g-line" />
+            </svg>
+          </div>
+          <figcaption>
+            <span class="gallery-title">Line Study 02</span>
+            <span class="gallery-medium">Sketchbook · Pencil</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOBBIES ============ -->
+  <section class="section" id="hobbies">
+    <div class="container container--narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">05 — Beyond the Screen</p>
+        <h2>Hobbies &amp; interests</h2>
       </div>
 
       <div class="chips reveal">
         <span class="chip">Sketching</span>
-        <span class="chip">Robotics <span class="chip__badge">New</span></span>
+        <span class="chip">Robotics <span class="chip-badge">Recently got into it</span></span>
         <span class="chip">Board Games</span>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- ============ CONTACT ============ -->
   <section class="section" id="contact">
-    <div class="container">
-      <div class="section__head reveal">
-        <p class="eyebrow">Get In Touch</p>
-        <h2 class="section__title">Let's talk</h2>
-        <p class="section__intro">Reach out about teaching, 3D work, or anything STEM.</p>
+    <div class="container container--narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">06 — Get in Touch</p>
+        <h2>Let's talk</h2>
+        <p class="section-intro">Reach out about teaching, 3D work, or anything STEM.</p>
       </div>
 
-      <div class="contact__card reveal">
-        <div class="contact__email-row">
-          <svg class="icon icon--mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
-          <a class="contact__email" href="mailto:mustafa.academics@gmail.com">mustafa.academics@gmail.com</a>
-          <button class="copy-btn" id="copy-btn" type="button" aria-label="Copy email address">
-            <svg class="icon icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
-            <svg class="icon icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-            <span class="copy-btn__label" id="copy-btn-label">Copy</span>
+      <div class="contact-card reveal">
+        <div class="contact-email-row">
+          <svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+          <a class="contact-email" href="mailto:mustafa.academics@gmail.com">mustafa.academics@gmail.com</a>
+          <button class="copy-btn" id="copyBtn" type="button" aria-label="Copy email address">
+            <svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            <svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            <span class="copy-btn-label" id="copyBtnLabel">Copy</span>
           </button>
         </div>
 
-        <div class="contact__socials">
-          <a class="social-link" href="#" aria-label="LinkedIn profile">
+        <div class="contact-socials">
+          <a class="social-link" href="#" aria-label="LinkedIn profile (placeholder link)" target="_blank" rel="noopener noreferrer">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>
             <span>LinkedIn</span>
           </a>
-          <a class="social-link" href="#" aria-label="GitHub profile">
+          <a class="social-link" href="#" aria-label="GitHub profile (placeholder link)" target="_blank" rel="noopener noreferrer">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17L3 12L8 7"></path><path d="M16 7L21 12L16 17"></path></svg>
             <span>GitHub</span>
           </a>
@@ -308,11 +430,9 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container footer__inner">
-    <p class="footer__text"><span>&lt;SMH/&gt;</span> Syed Mustafa Hasan · <span id="year"></span></p>
-    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
-    </button>
+  <div class="nav-shell footer-inner">
+    <p class="footer-text"><span class="brand-mark">&lt;SMH/&gt;</span> Syed Mustafa Hasan · <span id="year"></span></p>
+    <a href="#top" class="footer-top">Back to top ↑</a>
   </div>
 </footer>
 
