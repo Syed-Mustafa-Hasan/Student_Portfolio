@@ -389,6 +389,9 @@ html[data-theme="light"] .icon-moon { opacity: 1; transform: rotate(0) scale(1);
 
 .gallery-art--render { background: radial-gradient(circle at 30% 20%, var(--surface-2), var(--bg)); }
 .gallery-art--sketch { background: var(--surface-2); }
+.gallery-art--image { background: var(--surface-2); }
+.gallery-art--image img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+.gallery-item:hover .gallery-art--image img { transform: scale(1.08); }
 .g-shape--1 { fill: var(--surface-2); fill: color-mix(in srgb, var(--surface-2) 60%, var(--bg)); stroke: var(--border-strong); stroke-width: 1; }
 .g-shape--2 { fill: var(--accent-dim-strong); stroke: var(--border-strong); stroke-width: 1; }
 .g-shape--3 { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1; }
