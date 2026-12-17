@@ -454,6 +454,78 @@ html[data-theme="light"] .icon-moon { opacity: 1; transform: rotate(0) scale(1);
 .social-link .icon { width: 16px; height: 16px; }
 
 /* =====================================================================
+   CERTIFICATES & CREDENTIALS
+   ===================================================================== */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cert-thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.cert-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
+}
+
+.cert-card:hover .cert-thumb img {
+  transform: scale(1.04);
+}
+
+.cert-info {
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cert-info h3 {
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.cert-info p {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-faint);
+}
+
+.cert-link {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* =====================================================================
    FOOTER
    ===================================================================== */
 .site-footer { border-top: 1px solid var(--border); padding: 2.2rem 0; }
@@ -472,6 +544,7 @@ html[data-theme="light"] .icon-moon { opacity: 1; transform: rotate(0) scale(1);
   .bento { grid-template-columns: repeat(2, 1fr); }
   .bento-card--wide { grid-column: span 2; }
   .bento-card--tall { grid-column: span 2; grid-row: span 1; }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -504,4 +577,5 @@ html[data-theme="light"] .icon-moon { opacity: 1; transform: rotate(0) scale(1);
   .row-right { align-self: flex-end; }
   .contact-email-row { flex-direction: column; align-items: flex-start; }
   .copy-btn { margin-left: 0; }
+  .cert-grid { grid-template-columns: 1fr; }
 }
